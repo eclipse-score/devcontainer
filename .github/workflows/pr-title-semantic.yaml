@@ -46,24 +46,35 @@ jobs:
             chore
             revert
           requireScope: false
+      - name: Validate breaking change description
+        id: lint_breaking_change
+        if: ${{ !cancelled() }}
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if [[ "$PR_TITLE" =~ ^[a-z]+(\(.*\))?!: ]] &&
+             [[ ! "$PR_BODY" =~ (^|$'\n')BREAKING\ CHANGE:\  ]]; then
+            echo "error_message=A breaking change title requires a 'BREAKING CHANGE: ' line in the pull request description." >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
       - uses: marocchino/sticky-pull-request-comment@v3
-        # When the previous steps fails, the workflow would stop. By adding this
-        # condition you can continue the execution with the populated error message.
-        if: always() && (steps.lint_pr_title.outputs.error_message != null)
+        if: always() && (steps.lint_pr_title.outputs.error_message != null || steps.lint_breaking_change.outputs.error_message != null)
         with:
           header: pr-title-lint-error
           message: |
             Hey there and thank you for opening this pull request! 👋🏼
 
-            We require pull request titles to follow the [Conventional Commits specification](https://www.conventionalcommits.org/en/v1.0.0/) and it looks like your proposed title needs to be adjusted.
+            We require pull requests to follow the [Conventional Commits specification](https://www.conventionalcommits.org/en/v1.0.0/) and it looks like your title or description needs to be adjusted.
 
             Details:
 
             ```
             ${{ steps.lint_pr_title.outputs.error_message }}
+            ${{ steps.lint_breaking_change.outputs.error_message }}
             ```
       # Delete a previous comment when the issue has been resolved
-      - if: ${{ steps.lint_pr_title.outputs.error_message == null }}
+      - if: ${{ success() && steps.lint_pr_title.outputs.error_message == null && steps.lint_breaking_change.outputs.error_message == null }}
         uses: marocchino/sticky-pull-request-comment@v3
         with:
           header: pr-title-lint-error

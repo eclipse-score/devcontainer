@@ -52,6 +52,6 @@ If the release workflow fails, the [retry workflow](../.github/workflows/retry-r
 
 The next semantic version is derived from commit messages since the previous release:
 
-* breaking changes (`!` in the conventional commit header or `BREAKING CHANGE:` in the body) increment the major version
+* breaking changes (`BREAKING CHANGE: ` in the commit body) increment the major version; PRs with `!` in their title must include a `BREAKING CHANGE: ` line in the description
 * `feat` commits increment the minor version
 * every other commit increments the patch version so maintenance-only weeks still publish a new immutable image
