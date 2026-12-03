@@ -43,6 +43,8 @@ jobs:
       - name: Run renovate
         uses: renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5 # v48.0.1
         with:
+          # Post-upgrade tasks need Python, which is absent from the default image.
+          renovate-version: 45-full
           # Pull requests from forks do not have access to secrets
           token: ${{ secrets.RENOVATE_TOKEN }}
         env:
