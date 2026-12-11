@@ -41,7 +41,7 @@ jobs:
       - name: Checkout config file
         uses: actions/checkout@v7
       - name: Run renovate
-        uses: renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5 # v48.0.1
+        uses: renovatebot/github-action@0f8f1d776438c9c3eac685549bef128e74fc332d # v48.0.2
         with:
           # Post-upgrade tasks need Python, which is absent from the default image.
           renovate-version: 45-full
