@@ -15,22 +15,70 @@
 
 set -euxo pipefail
 
-# Usage: test_consumer.sh <repo-url> [revision] [label...]
+# Usage: test_consumer.sh --repo <url> [--revision <revision>] [--build-labels <label>...] [--test-labels <label>...]
 # Tests that a consumer repository can be built and tested using the devcontainer.
-# Runs bazel build for //... and bazel test for the specified labels.
-# Parameters:
-#   repo-url             : Git URL of the consumer repository
-#   revision             : Git branch/tag/commit (default: main)
-#   label...             : Bazel test target patterns (default: //...)
+# Options:
+#   --repo         : Git URL of the consumer repository (required)
+#   --revision     : Git branch/tag/commit (default: main)
+#   --build-labels : Bazel build target patterns (default: //...)
+#   --test-labels  : Bazel test target patterns (default: //...)
 
-REPO_URL="${1:?Repository URL is required}"
-REVISION="${2:-main}"
-shift
-if (($# > 0)); then
-  shift
+REPO_URL=""
+REVISION="main"
+BUILD_LABELS=()
+TEST_LABELS=()
+
+while (($# > 0)); do
+  case "$1" in
+    --repo|--revision)
+      option="$1"
+      if (($# < 2)) || [[ -z "$2" || "$2" == --* ]]; then
+        echo "Error: ${option} requires a value" >&2
+        exit 1
+      fi
+      if [[ "${option}" == --repo ]]; then
+        REPO_URL="$2"
+      else
+        REVISION="$2"
+      fi
+      shift 2
+      ;;
+    --build-labels|--test-labels)
+      option="$1"
+      shift
+      if (($# == 0)) || [[ -z "$1" || "$1" == --* ]]; then
+        echo "Error: ${option} requires at least one label" >&2
+        exit 1
+      fi
+      while (($# > 0)) && [[ "$1" != --* ]]; do
+        if [[ -z "$1" ]]; then
+          echo "Error: ${option} does not accept empty labels" >&2
+          exit 1
+        fi
+        if [[ "${option}" == --build-labels ]]; then
+          BUILD_LABELS+=("$1")
+        else
+          TEST_LABELS+=("$1")
+        fi
+        shift
+      done
+      ;;
+    *)
+      echo "Error: unknown argument: $1" >&2
+      exit 1
+      ;;
+  esac
+done
+
+if [[ -z "${REPO_URL}" ]]; then
+  echo "Error: --repo is required" >&2
+  exit 1
 fi
-if (($# == 0)); then
-  set -- //...
+if ((${#BUILD_LABELS[@]} == 0)); then
+  BUILD_LABELS=(//...)
+fi
+if ((${#TEST_LABELS[@]} == 0)); then
+  TEST_LABELS=(//...)
 fi
 
 IMAGE="s-core-devcontainer"
@@ -63,10 +111,10 @@ devcontainer exec --id-label "${ID_LABEL}" git -C "${REPO_WORKSPACE}" checkout "
 # Run build and test with Bazel using docker exec
 echo "(*) Running Bazel build in devcontainer..."
 devcontainer exec --id-label="${ID_LABEL}" /bin/sh -c \
-  "set -e; cd \"\$1\"; exec bazel build //..." sh "${REPO_WORKSPACE}"
+  "set -e; cd \"\$1\"; shift; exec bazel build \"\$@\"" sh "${REPO_WORKSPACE}" "${BUILD_LABELS[@]}"
 
 echo "(*) Running Bazel test in devcontainer..."
 devcontainer exec --id-label="${ID_LABEL}" /bin/sh -c \
-  "set -e; cd \"\$1\"; shift; exec bazel test \"\$@\"" sh "${REPO_WORKSPACE}" "$@"
+  "set -e; cd \"\$1\"; shift; exec bazel test \"\$@\"" sh "${REPO_WORKSPACE}" "${TEST_LABELS[@]}"
 
 echo "(*) Bazel build and test completed successfully for ${REPO_NAME}"
