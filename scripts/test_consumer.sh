@@ -15,17 +15,23 @@
 
 set -euxo pipefail
 
-# Usage: test_consumer.sh <repo-url> [revision] [devcontainer-image]
+# Usage: test_consumer.sh <repo-url> [revision] [label...]
 # Tests that a consumer repository can be built and tested using the devcontainer.
-# It is checked that these commands work without errors:
-#   - bazel build //...
-#   - bazel test //...
+# Runs bazel build for //... and bazel test for the specified labels.
 # Parameters:
 #   repo-url             : Git URL of the consumer repository
 #   revision             : Git branch/tag/commit (default: main)
+#   label...             : Bazel test target patterns (default: //...)
 
 REPO_URL="${1:?Repository URL is required}"
 REVISION="${2:-main}"
+shift
+if (($# > 0)); then
+  shift
+fi
+if (($# == 0)); then
+  set -- //...
+fi
 
 IMAGE="s-core-devcontainer"
 
@@ -56,9 +62,11 @@ devcontainer exec --id-label "${ID_LABEL}" git -C "${REPO_WORKSPACE}" checkout "
 
 # Run build and test with Bazel using docker exec
 echo "(*) Running Bazel build in devcontainer..."
-devcontainer exec --id-label="${ID_LABEL}" /bin/sh -c "set -e && cd \"${REPO_WORKSPACE}\" && bazel build //..."
+devcontainer exec --id-label="${ID_LABEL}" /bin/sh -c \
+  "set -e; cd \"\$1\"; exec bazel build //..." sh "${REPO_WORKSPACE}"
 
 echo "(*) Running Bazel test in devcontainer..."
-devcontainer exec --id-label="${ID_LABEL}" /bin/sh -c "set -e && cd \"${REPO_WORKSPACE}\" && bazel test //..."
+devcontainer exec --id-label="${ID_LABEL}" /bin/sh -c \
+  "set -e; cd \"\$1\"; shift; exec bazel test \"\$@\"" sh "${REPO_WORKSPACE}" "$@"
 
 echo "(*) Bazel build and test completed successfully for ${REPO_NAME}"
