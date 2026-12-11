@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/bazel-contrib/rules_multitool/main/lockfile.schema.json",
   "apm": {
-    "version": "0.39.4",
+    "version": "0.40.1",
     "description": "Manage APM packages",
     "binaries": [
       {
@@ -9,8 +9,8 @@
         "type": "tar.gz",
         "dir": "apm-darwin-arm64",
         "file": "apm-darwin-arm64/apm",
-        "url": "https://github.com/microsoft/apm/releases/download/v0.39.4/apm-darwin-arm64.tar.gz",
-        "sha256": "32a2350052331b55f1c12f8dc9c847550c7e54922a3fbfc0e77536b5e4ddb357",
+        "url": "https://github.com/microsoft/apm/releases/download/v0.40.1/apm-darwin-arm64.tar.gz",
+        "sha256": "bd0e49c80de5753f036526f0a49a414ee93d8b9edb58f116c8c15494ec80e61d",
         "os": "macos",
         "cpu": "arm64"
       },
@@ -19,8 +19,8 @@
         "type": "tar.gz",
         "dir": "apm-darwin-x86_64",
         "file": "apm-darwin-x86_64/apm",
-        "url": "https://github.com/microsoft/apm/releases/download/v0.39.4/apm-darwin-x86_64.tar.gz",
-        "sha256": "9eb0aaeba050aefb101be49540504006dbd8501e59de6e19c4280c7183b6b3e1",
+        "url": "https://github.com/microsoft/apm/releases/download/v0.40.1/apm-darwin-x86_64.tar.gz",
+        "sha256": "d6efe0d84fab8c175a25aac7f2b578abea64768143c755b45281f865ca536938",
         "os": "macos",
         "cpu": "x86_64"
       },
@@ -29,8 +29,8 @@
         "type": "tar.gz",
         "dir": "apm-linux-x86_64",
         "file": "apm-linux-x86_64/apm",
-        "url": "https://github.com/microsoft/apm/releases/download/v0.39.4/apm-linux-x86_64.tar.gz",
-        "sha256": "ecc3662ded71e3edf4ce667433139fded71f00c1a6a29f57e074001d8b3f4948",
+        "url": "https://github.com/microsoft/apm/releases/download/v0.40.1/apm-linux-x86_64.tar.gz",
+        "sha256": "f5b5004087630ac5be6b038c53cf701861c51312c0c39f478840f439c683a9a7",
         "os": "linux",
         "cpu": "x86_64"
       },
@@ -39,8 +39,8 @@
         "type": "tar.gz",
         "dir": "apm-linux-arm64",
         "file": "apm-linux-arm64/apm",
-        "url": "https://github.com/microsoft/apm/releases/download/v0.39.4/apm-linux-arm64.tar.gz",
-        "sha256": "16e388d8c9da852e8f0f896009e784f6775bd6eaf709ce54e510f6d10725ab9b",
+        "url": "https://github.com/microsoft/apm/releases/download/v0.40.1/apm-linux-arm64.tar.gz",
+        "sha256": "e093056b23af145e2145fb61dee8175f2ef7fd03ab5532eef9bb082efefb612b",
         "os": "linux",
         "cpu": "arm64"
       }
