@@ -1,14 +1,14 @@
 {
   "$schema": "https://raw.githubusercontent.com/bazel-contrib/rules_multitool/main/lockfile.schema.json",
   "ruff": {
-    "version": "0.11.13",
+    "version": "0.17.7",
     "description": "Check and format Python code",
     "binaries": [
       {
         "kind": "archive",
         "file": "ruff-aarch64-apple-darwin/ruff",
-        "url": "https://github.com/astral-sh/ruff/releases/download/0.11.13/ruff-aarch64-apple-darwin.tar.gz",
-        "sha256": "7d5e8feea7ee5c3962807996cad557e8a0c4d676c1cba6223bfb0e8b2ca07723",
+        "url": "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-aarch64-apple-darwin.tar.gz",
+        "sha256": "85eeaf4bebec0a151e030f923096612a2a4eb6b55c676a8842f407ad2fac5ccf",
         "type": "tar.gz",
         "os": "macos",
         "cpu": "arm64"
@@ -16,8 +16,8 @@
       {
         "kind": "archive",
         "file": "ruff-x86_64-unknown-linux-gnu/ruff",
-        "url": "https://github.com/astral-sh/ruff/releases/download/0.11.13/ruff-x86_64-unknown-linux-gnu.tar.gz",
-        "sha256": "01aa32d29d00876b8d1429c617ed63a00b1fc81abfa4183bb05c9cb647fbc3d0",
+        "url": "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "1dedddb9cf7cf14b1e15192a5b8fc916a0fcab9517ada3a1a861f9cbcdd3a3cf",
         "type": "tar.gz",
         "os": "linux",
         "cpu": "x86_64"
@@ -25,8 +25,8 @@
       {
         "kind": "archive",
         "file": "ruff-aarch64-unknown-linux-gnu/ruff",
-        "url": "https://github.com/astral-sh/ruff/releases/download/0.11.13/ruff-aarch64-unknown-linux-gnu.tar.gz",
-        "sha256": "551af2ebc439d8268dcaf871ea60ad035f688728d30943dcbb2bf775e105213e",
+        "url": "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-aarch64-unknown-linux-gnu.tar.gz",
+        "sha256": "e89128ab7eee13d3d641b40098146ad7d4171f70bbb11a358838dc019a9dede3",
         "type": "tar.gz",
         "os": "linux",
         "cpu": "arm64"
