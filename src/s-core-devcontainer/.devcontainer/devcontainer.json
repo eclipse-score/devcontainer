@@ -21,17 +21,18 @@
             "userGid": "1000",
             "upgradePackages": "false" // WARNING: do *not* enable; this would include packages also from other features, which may have been pinned to a specific version
         },
+        "ghcr.io/eclipse-score/mcp-servers/agent-context": {},
         "./s-core-local": {},
-        "./bazel-feature": {},
-        "ghcr.io/eclipse-score/mcp-servers/agent-context:0": {}
+        "./bazel-feature": {}
     },
     "overrideFeatureInstallOrder": [
         // this order makes it more convenient to develop the local features, since they will be installed last
         // which means changes to it will be applied without needing to rebuild all other features
         "ghcr.io/devcontainers/features/common-utils",
-        "ghcr.io/eclipse-score/mcp-servers/agent-context:0",
         "./s-core-local",
-        "./bazel-feature"
+        "./bazel-feature",
+        // s-core-local must fix config volume ownership before agent-context registers MCP servers.
+        "ghcr.io/eclipse-score/mcp-servers/agent-context"
     ],
     "remoteUser": "vscode",
     "customizations": {

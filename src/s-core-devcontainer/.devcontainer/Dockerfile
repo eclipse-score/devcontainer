@@ -22,7 +22,7 @@ LABEL dev.containers.features="common"
 # distrusted CA would otherwise stay trusted for the life of the image.
 # Deliberately unpinned: a pinned trust store is a stale trust store.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates \
+    && apt-get install -y --no-install-recommends ca-certificates python3 \
     && update-ca-certificates --fresh \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
