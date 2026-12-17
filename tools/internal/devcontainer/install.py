@@ -156,8 +156,14 @@ def _cmd_install_python(args: argparse.Namespace) -> int:
 def _place_binary(source: Path, destination: Path) -> None:
     """Copy a file to its destination with executable permissions."""
     destination.parent.mkdir(parents=True, exist_ok=True)
+    _remove_destination_symlink(destination)
     shutil.copy2(source, destination)
     destination.chmod(0o755)
+
+
+def _remove_destination_symlink(destination: Path) -> None:
+    if destination.is_symlink():
+        destination.unlink()
 
 
 def _extract_member(
@@ -253,6 +259,7 @@ def _cmd_install(args: argparse.Namespace) -> int:
                     extracted_dir = tmp / "extracted_dir"
                     extracted_dir.mkdir()
                     _extract_dir(binary, download, extracted_dir, tool)
+                    _remove_destination_symlink(destination)
                     shutil.copytree(
                         str(extracted_dir), str(dest_dir), dirs_exist_ok=True
                     )
