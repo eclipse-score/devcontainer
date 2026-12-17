@@ -6,9 +6,9 @@
       "integrity": "sha256:08e5a6ad4b672301c2010944217aeea4f428a87f4349d9bbf8bc97211238674b"
     },
     "ghcr.io/eclipse-score/mcp-servers/agent-context:0": {
-      "version": "0.2.19",
-      "resolved": "ghcr.io/eclipse-score/mcp-servers/agent-context@sha256:961c7bc72eb231ea7d1d86ca71286c4a358e5ce57d470d98ff55b63ec2031f95",
-      "integrity": "sha256:961c7bc72eb231ea7d1d86ca71286c4a358e5ce57d470d98ff55b63ec2031f95"
+      "version": "0.2.20",
+      "resolved": "ghcr.io/eclipse-score/mcp-servers/agent-context@sha256:cb0e2a538ea0626c8cf163dc06cd58c18a32ba3582ce7d3599dca2f0ea2ec0e1",
+      "integrity": "sha256:cb0e2a538ea0626c8cf163dc06cd58c18a32ba3582ce7d3599dca2f0ea2ec0e1"
     }
   }
 }
