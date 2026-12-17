@@ -29,10 +29,9 @@
         // this order makes it more convenient to develop the local features, since they will be installed last
         // which means changes to it will be applied without needing to rebuild all other features
         "ghcr.io/devcontainers/features/common-utils",
+        "ghcr.io/eclipse-score/mcp-servers/agent-context",
         "./s-core-local",
-        "./bazel-feature",
-        // s-core-local must fix config volume ownership before agent-context registers MCP servers.
-        "ghcr.io/eclipse-score/mcp-servers/agent-context"
+        "./bazel-feature"
     ],
     "remoteUser": "vscode",
     "customizations": {
