@@ -20,9 +20,11 @@ import os
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -34,6 +36,59 @@ TOOLS_DIR = Path(__file__).resolve().parents[1]
 
 
 class EnvironmentTest(unittest.TestCase):
+    def test_archive_install_replaces_existing_binary_symlink(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "feature-bin"
+            source.mkdir()
+            feature_binary = source / "apm"
+            feature_binary.write_text("feature APM")
+
+            destination = root / "bin"
+            destination.mkdir()
+            (destination / "apm").symlink_to(feature_binary)
+
+            archive = root / "apm.tar.gz"
+            packaged_binary = root / "packaged-apm"
+            packaged_binary.write_text("pinned APM")
+            packaged_binary.chmod(0o755)
+            runtime = root / "runtime"
+            runtime.mkdir()
+            runtime_library = runtime / "library.dat"
+            runtime_library.write_text("APM runtime")
+            with tarfile.open(archive, "w:gz") as tar:
+                tar.add(packaged_binary, arcname="apm-linux-x86_64/apm")
+                tar.add(runtime, arcname="apm-linux-x86_64/_internal")
+
+            binary = {
+                "kind": "archive",
+                "type": "tar.gz",
+                "dir": "apm-linux-x86_64",
+                "url": archive.as_uri(),
+                "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
+            }
+            args = SimpleNamespace(
+                destination=str(destination),
+                tools=["apm"],
+                lockfile=None,
+                os="linux",
+                cpu="x86_64",
+            )
+            with (
+                patch.object(installer, "resolve_lockfile", return_value="fixture"),
+                patch.object(installer, "load_tool", return_value={}),
+                patch.object(installer, "_select_binary", return_value=binary),
+            ):
+                self.assertEqual(installer._cmd_install(args), 0)
+
+            installed_binary = destination / "apm"
+            self.assertFalse(installed_binary.is_symlink())
+            self.assertEqual(installed_binary.read_text(), "pinned APM")
+            self.assertEqual(
+                (destination / "_internal/library.dat").read_text(), "APM runtime"
+            )
+            self.assertEqual(feature_binary.read_text(), "feature APM")
+
     def test_rejects_invalid_selection_data_and_wrong_providers(self) -> None:
         cases = (
             ([], "must be a dictionary"),

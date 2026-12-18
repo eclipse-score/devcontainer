@@ -20,6 +20,29 @@ SCRIPT_DIR=$(dirname -- "${SCRIPT_PATH}")
 
 source "${SCRIPT_DIR}/test-utils.sh" vscode
 
+check_volume_permissions() (
+    local volume="$1"
+    local test_file
+
+    mountpoint -q "${volume}" || return 1
+    [ -r "${volume}" ] && [ -w "${volume}" ] && [ -x "${volume}" ] || return 1
+    ls -A "${volume}" >/dev/null || return 1
+    test_file=$(mktemp "${volume}/.permission-test.XXXXXX") || return 1
+    trap 'rm -f -- "${test_file}"' EXIT
+    printf '%s\n' "volume permission test" >"${test_file}" || return 1
+    [ "$(cat "${test_file}")" = "volume permission test" ]
+)
+
+check "tests run as vscode" test "$(id -un)" = vscode
+for volume in \
+    /commandhistory \
+    /var/cache/bazel \
+    /home/vscode/.config/opencode \
+    /home/vscode/.local/share/opencode \
+    /home/vscode/.config/gh; do
+    check "vscode can read and write volume ${volume}" check_volume_permissions "${volume}"
+done
+
 # System headers for non-hermetic Bazel toolchains
 package_installed() {
     test "$(dpkg-query -W -f='${db:Status-Status}' "$1")" = installed
