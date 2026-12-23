@@ -1,14 +1,14 @@
 {
   "$schema": "https://raw.githubusercontent.com/bazel-contrib/rules_multitool/main/lockfile.schema.json",
   "opencode": {
-    "version": "2.6.3",
+    "version": "2.6.7",
     "description": "Run the OpenCode CLI",
     "binaries": [
       {
         "kind": "archive",
         "file": "opencode",
-        "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-darwin-arm64.zip",
-        "sha256": "71c7051112ad19fe2d4ed7c4351fe5c77180a74cbe69372ab43ab3c65dfedf4e",
+        "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-darwin-arm64.zip",
+        "sha256": "d9e33dc8611784f98bfdf290a43fa3cd08c6c3da81e241bea583fe09c728ce51",
         "type": "zip",
         "os": "macos",
         "cpu": "arm64"
@@ -16,8 +16,8 @@
       {
         "kind": "archive",
         "file": "opencode",
-        "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-darwin-x64.zip",
-        "sha256": "d02e6f8c0ef9df4e7d057c62942a11d8c8a864cb38f310a62146b5e72ba14f37",
+        "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-darwin-x64.zip",
+        "sha256": "b13e35a091aa5660a878ec47f572665c954259de610bdcbbe8377f2a6ee9350c",
         "type": "zip",
         "os": "macos",
         "cpu": "x86_64"
@@ -25,8 +25,8 @@
       {
         "kind": "archive",
         "file": "opencode",
-        "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-linux-x64.tar.gz",
-        "sha256": "26959fd66d96c5d9241d308725a98abfdece1937174198f5a400418b2f4a7d30",
+        "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-linux-x64.tar.gz",
+        "sha256": "528ca8f31e1260ac12e3a1898227637fec5254fd0286f0b56dbe740b8ba87217",
         "type": "tar.gz",
         "os": "linux",
         "cpu": "x86_64"
@@ -34,8 +34,8 @@
       {
         "kind": "archive",
         "file": "opencode",
-        "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.3/opencode-linux-arm64.tar.gz",
-        "sha256": "f540910c70ee7c5e2cc866c2bf7c2877a1f53bdf40e2b110ec0fdc8c643915b0",
+        "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-linux-arm64.tar.gz",
+        "sha256": "0dfa90d9c80b232d017b6d14432306e47ed491eb9e99efdf2a8c2b4e261ee184",
         "type": "tar.gz",
         "os": "linux",
         "cpu": "arm64"
