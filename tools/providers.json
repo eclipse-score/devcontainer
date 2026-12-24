@@ -337,7 +337,7 @@
   "basedpyright": {
     "provider": "python",
     "package": "basedpyright",
-    "version": "1.40.2",
+    "version": "1.40.3",
     "entrypoint": "basedpyright",
     "description": "Type check Python and provide its language server",
     "requires": ["uv"]
